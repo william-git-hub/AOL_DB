@@ -1,0 +1,32 @@
+# Dependencies and compiled output
+node_modules/
+target/
+dist/
+dist-ssr/
+build/
+coverage/
+.vite/
+.cache/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+!.env.sample
+*.local
+*.pem
+*.key
+
+# Runtime output
+logs/
+*.log
+*.exe
+*.dll
+*.pdb
+*.dmp
+
+# Editor and operating-system files
+.idea/
+.DS_Store
+Thumbs.db
+~$*

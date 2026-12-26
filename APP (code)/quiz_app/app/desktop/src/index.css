@@ -1,0 +1,65 @@
+@import 'tailwindcss';
+@import '../../ui/theme.css';
+.terminal-shell { display:flex; flex-direction:column; height:100%; min-width:0; }
+.terminal-header { min-height:88px; display:flex; align-items:center; gap:24px; padding:12px 24px; border-bottom:2px solid var(--color-signal); background:var(--color-slate); flex-shrink:0; }
+.role-nav { display:flex; align-items:center; gap:8px; padding-left:24px; border-left:1px solid var(--color-line); }
+.role-nav button { min-height:44px; padding:10px 20px; color:var(--color-steel); font-size:16px; font-weight:600; border-radius:2px; }
+.role-nav button:hover { background:var(--color-raised); color:var(--color-ink); }
+.role-nav button[aria-current='page'] { background:var(--color-signal); color:var(--color-canvas); }
+.operator-picker { margin-left:auto; display:flex; align-items:center; gap:12px; min-width:0; }
+.operator-picker img { border:1px solid var(--color-signal); }
+.operator-select { min-width:140px; min-height:32px; background:var(--color-slate); color:var(--color-ink); font-weight:600; font-size:20px; max-width:220px; }
+.operator-caption { color:var(--color-steel); font-size:13px; }
+.location-readout { border-left:1px solid var(--color-line); padding-left:24px; }
+.location-readout p:last-child { margin-top:4px; font:14px var(--font-mono); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.terminal-content { min-height:0; min-width:0; flex:1; padding:16px; }
+.dispatcher-layout { display:grid; grid-template-columns:minmax(0,1fr) clamp(320px,29vw,460px); height:100%; gap:16px; }
+.status-filters { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); border-bottom:1px solid var(--color-line); flex-shrink:0; }
+.status-filter { padding:16px 12px 12px; text-align:left; border-bottom:3px solid transparent; min-width:0; }
+.status-filter:hover { background:var(--color-raised); }
+.status-filter[aria-pressed='true'] { background:var(--color-raised); border-bottom-color:var(--color-signal); }
+.status-filter strong { display:block; font-size:28px; font-weight:600; line-height:1.2; font-variant-numeric:tabular-nums; }
+.status-filter span { display:block; margin-top:8px; font-size:11px; color:var(--color-steel); text-transform:uppercase; }
+.order-table { width:100%; border-collapse:collapse; table-layout:fixed; }
+.order-table th { position:sticky; top:0; z-index:1; background:var(--color-slate); color:var(--color-steel); text-align:left; font:11px var(--font-mono); letter-spacing:.03em; padding:12px 8px; text-transform:uppercase; border-bottom:1px solid var(--color-line); }
+.order-table td { padding:16px 8px; font-size:15px; line-height:1.45; border-bottom:1px solid var(--color-line); vertical-align:middle; overflow-wrap:anywhere; }
+.order-table th:first-child,.order-table td:first-child { padding-left:16px; }
+.order-table th:last-child,.order-table td:last-child { padding-right:16px; }
+.order-table .quantity { text-align:right; font:14px var(--font-mono); font-variant-numeric:tabular-nums; }
+.order-table .cell-meta { color:var(--color-steel); font-size:14px; }
+.order-table tr.selectable { cursor:pointer; }
+.order-table tr.selectable:hover { background:var(--color-raised); }
+.order-table tr.selected { background:var(--color-raised); box-shadow:inset 3px 0 var(--color-signal); }
+.order-table .item-toggle { font:13px var(--font-mono); color:var(--color-steel); min-height:36px; min-width:36px; }
+.order-table .item-toggle[aria-pressed='true'] { color:var(--color-signal); }
+.courier-option { display:flex; align-items:center; gap:12px; width:100%; min-height:84px; padding:12px 16px; text-align:left; border-bottom:1px solid var(--color-line); }
+.courier-option:hover:not(:disabled) { background:var(--color-raised); }
+.courier-option[aria-pressed='true'] { background:var(--color-raised); box-shadow:inset 3px 0 var(--color-signal); }
+.courier-option:disabled { color:var(--color-steel); }
+.courier-name { display:block; font-size:17px; font-weight:600; text-transform:uppercase; }
+.courier-specialty { margin-left:auto; flex-shrink:0; text-align:right; font-size:13px; color:var(--color-steel); }
+.courier-specialty small { display:block; margin-top:4px; font-size:10px; text-transform:uppercase; }
+.assignment-summary { display:grid; grid-template-columns:84px minmax(0,1fr); gap:10px 12px; margin-bottom:20px; font-size:14px; }
+.assignment-summary dt { color:var(--color-steel); font-size:11px; text-transform:uppercase; }
+.assignment-summary dd { min-width:0; overflow-wrap:anywhere; font-weight:600; }
+.courier-layout { display:grid; height:100%; grid-template-columns:minmax(320px,360px) minmax(0,1fr); grid-template-rows:auto minmax(0,1fr); gap:16px; }
+.job-stat { background:var(--color-slate); padding:12px 20px; border:1px solid var(--color-line); }
+.job-stat p:first-child { color:var(--color-steel); font-size:12px; }
+.job-stat p:last-child { margin-top:8px; font-size:25px; font-weight:600; }
+.history-table { min-width:680px; }
+@media (max-width:1250px) {
+ .terminal-header { gap:16px; padding:12px 16px; } .role-nav { padding-left:16px; } .role-nav button { padding:10px 12px; }
+ .location-readout { padding-left:16px; } .location-readout p:last-child { font-size:12px; } .brand-name { font-size:21px; } .brand-caption { font-size:10px; }
+ .terminal-content { padding:12px; } .dispatcher-layout { gap:12px; grid-template-columns:minmax(0,1fr) 320px; } .order-table td { font-size:14px; padding-block:12px; }
+}
+@media (max-width:1000px) {
+ .terminal-shell { min-height:100%; height:auto; } .terminal-header { flex-wrap:wrap; } .location-readout { display:none; } .terminal-content { flex:none; }
+ .dispatcher-layout,.courier-layout { height:auto; grid-template-columns:minmax(0,1fr); } .dispatcher-layout>.app-panel:first-child { min-height:480px; max-height:65vh; }
+ .dispatcher-layout>.app-panel:last-child .panel-body { max-height:360px; } .courier-layout>.col-span-2 { grid-column:1; } .courier-layout .app-panel { min-height:360px; }
+}
+@media (max-width:600px) {
+ .terminal-header { gap:12px; } .brand { order:0; } .operator-picker { order:1; } .operator-select { min-width:96px; max-width:130px; font-size:17px; }
+ .operator-caption { font-size:11px; } .role-nav { order:2; width:100%; border-left:0; padding-left:0; } .role-nav button { flex:1; }
+ .order-table { min-width:650px; } .status-filter { padding:12px 6px; } .status-filter strong { font-size:22px; } .status-filter span { font-size:9px; }
+ .job-stat { padding:12px; } .job-stat p:last-child { font-size:20px; }
+}
