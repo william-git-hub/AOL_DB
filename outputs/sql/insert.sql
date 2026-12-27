@@ -1,7 +1,4 @@
--- Data sesuai Excel AOL_DB_NORMALISASI_15_TABEL.xlsx (snapshot 2026-12-16 15:00:00).
--- Jalankan setelah create.sql pada tabel kosong; bukan untuk dijalankan ulang pada data existing.
--- Semua ID eksplisit untuk mempertahankan referensi yang dipakai aplikasi.
--- Timestamp order belum selesai mengikuti nilai penyimpanan asli, bukan bukti kejadian.
+
 USE `vengers`;
 SET NAMES utf8mb4;
 -- Preserve the five sample activity rows without generating duplicate seed logs.
