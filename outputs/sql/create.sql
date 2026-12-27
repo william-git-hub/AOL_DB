@@ -1,7 +1,4 @@
--- MySQL / MariaDB: skema asli aplikasi VENGERS Logistics.
--- Jalankan pada database baru/kosong, lalu jalankan insert.sql.
--- Tidak menghapus/mengubah tabel existing; IF NOT EXISTS bukan mekanisme migrasi.
--- DDL MySQL melakukan implicit commit. Tidak ada transaksi DDL semu di sini.
+
 CREATE DATABASE IF NOT EXISTS `vengers`;
 USE `vengers`;
 
